@@ -1,0 +1,153 @@
+.container {
+  min-height: 100vh;
+  background: #f7f7f5;
+}
+.flex        { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+/* 顶部绿色区域 */
+.top-section {
+  background: #1D9E75;
+  padding: 80rpx 32rpx 40rpx;
+  border-radius: 0 0 40rpx 40rpx;
+}
+.report-title {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 6rpx;
+}
+.report-date {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 16rpx;
+}
+.status-badge {
+  display: inline-block;
+  font-size: 24rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 40rpx;
+  font-weight: 500;
+}
+.status-normal {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+.status-warn {
+  background: rgba(239,159,39,0.25);
+  color: #ffd280;
+}
+
+/* 评分圆圈 */
+.score-circle {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 4rpx solid rgba(255,255,255,0.3);
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.score-num {
+  font-size: 52rpx;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1;
+}
+.score-lbl {
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.65);
+  margin-top: 4rpx;
+}
+
+/* Body 区域 */
+.body-section {
+  padding: 36rpx 32rpx 60rpx;
+}
+.section-label {
+  font-size: 24rpx;
+  color: #aaa;
+  letter-spacing: 2rpx;
+  margin-bottom: 16rpx;
+  margin-top: 8rpx;
+}
+
+/* 四格指标 */
+.metrics-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 36rpx;
+}
+.metric-card {
+  width: calc(50% - 8rpx);
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+.mc-label {
+  font-size: 22rpx;
+  color: #bbb;
+  margin-bottom: 6rpx;
+}
+.mc-value {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 14rpx;
+}
+.color-good   { color: #1D9E75; }
+.color-warn   { color: #EF9F27; }
+.color-danger { color: #E24B4A; }
+.mc-bar {
+  height: 6rpx;
+  background: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+.mc-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.6s ease;
+}
+.fill-good   { background: #1D9E75; }
+.fill-warn   { background: #EF9F27; }
+.fill-danger { background: #E24B4A; }
+
+/* 建议卡片 */
+.tip-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx 28rpx;
+  gap: 16rpx;
+  align-items: flex-start;
+  margin-bottom: 36rpx;
+}
+.tip-icon {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 16rpx;
+  background: rgba(29,158,117,0.1);
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+.tip-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #1D9E75;
+}
+.tip-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* 底部免责声明 */
+.footer-tip {
+  font-size: 22rpx;
+  color: #ccc;
+  text-align: center;
+}

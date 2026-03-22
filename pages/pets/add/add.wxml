@@ -1,0 +1,87 @@
+<view class="container">
+
+  <!-- 头像 -->
+  <view class="form-section">
+    <view class="form-label">宠物头像</view>
+    <view class="avatar-editor">
+      <view class="avatar-picker-wrap" bindtap="onChooseAvatar">
+        <image wx:if="{{avatarPath}}" src="{{avatarPath}}" class="avatar-photo" mode="aspectFill"/>
+        <view wx:else class="avatar-color-circle flex-center" style="background:{{selectedColor}}">
+          <text class="avatar-initial-big">{{name ? name[0] : '?'}}</text>
+        </view>
+        <view class="camera-badge flex-center">📷</view>
+      </view>
+      <view wx:if="{{avatarPath}}" class="remove-photo-btn" bindtap="onRemovePhoto">移除照片</view>
+    </view>
+  </view>
+
+  <!-- 头像颜色（无照片时） -->
+  <view class="form-section" wx:if="{{!avatarPath}}">
+    <view class="form-label">头像颜色</view>
+    <view class="color-row-wrap flex">
+      <view
+        wx:for="{{colors}}"
+        wx:key="*this"
+        class="color-dot {{selectedColor === item ? 'color-dot-selected' : ''}}"
+        style="background: {{item}}"
+        data-color="{{item}}"
+        bindtap="onColorSelect"
+      ></view>
+    </view>
+  </view>
+
+  <!-- 宠物名字 -->
+  <view class="form-section">
+    <view class="form-label">宠物名字 <text class="required">*</text></view>
+    <view class="form-input-wrap">
+      <input
+        class="form-input"
+        placeholder="给宠物起个名字"
+        placeholder-style="color:#bbb"
+        value="{{name}}"
+        bindinput="onNameInput"
+        maxlength="10"
+      />
+    </view>
+  </view>
+
+  <!-- 宠物类型 -->
+  <view class="form-section">
+    <view class="form-label">宠物类型</view>
+    <view class="seg-row">
+      <view class="seg-btn {{type === 'cat' ? 'seg-btn-active' : ''}}" data-type="cat" bindtap="onTypeChange">🐱 猫咪</view>
+      <view class="seg-btn {{type === 'dog' ? 'seg-btn-active' : ''}}" data-type="dog" bindtap="onTypeChange">🐶 狗狗</view>
+    </view>
+  </view>
+
+  <!-- 品种 -->
+  <view class="form-section">
+    <view class="form-label">品种（可选）</view>
+    <view class="form-input-wrap">
+      <input class="form-input" placeholder="例如：英短、金毛" placeholder-style="color:#bbb" value="{{breed}}" bindinput="onBreedInput" maxlength="20"/>
+    </view>
+  </view>
+
+  <!-- 年龄 -->
+  <view class="form-section">
+    <view class="form-label">年龄（可选）</view>
+    <view class="form-input-wrap">
+      <input class="form-input" placeholder="例如：2岁、6个月" placeholder-style="color:#bbb" value="{{age}}" bindinput="onAgeInput" maxlength="10"/>
+    </view>
+  </view>
+
+  <!-- 性别 -->
+  <view class="form-section">
+    <view class="form-label">性别</view>
+    <view class="seg-row">
+      <view class="seg-btn {{gender === 'male'    ? 'seg-btn-active' : ''}}" data-gender="male"    bindtap="onGenderChange">公</view>
+      <view class="seg-btn {{gender === 'female'  ? 'seg-btn-active' : ''}}" data-gender="female"  bindtap="onGenderChange">母</view>
+      <view class="seg-btn {{gender === 'unknown' ? 'seg-btn-active' : ''}}" data-gender="unknown" bindtap="onGenderChange">未知</view>
+    </view>
+  </view>
+
+  <button class="btn-submit" bindtap="onSubmit">
+    {{isEdit ? '保存修改' : '添加宠物'}}
+  </button>
+
+</view>

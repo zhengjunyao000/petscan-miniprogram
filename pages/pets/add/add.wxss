@@ -1,0 +1,143 @@
+.container {
+  padding: 32rpx 32rpx 80rpx;
+  min-height: 100vh;
+  background: #f7f7f5;
+}
+
+/* 表单区块 */
+.form-section {
+  margin-bottom: 36rpx;
+}
+.form-label {
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 14rpx;
+}
+.required {
+  color: #E24B4A;
+}
+.form-input-wrap {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 0 28rpx;
+}
+.form-input {
+  height: 92rpx;
+  font-size: 28rpx;
+  color: #1a1a1e;
+  width: 100%;
+}
+
+/* 分段选择器（类型 / 性别）*/
+.seg-row {
+  display: flex;
+  gap: 16rpx;
+}
+.seg-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  color: #555;
+  border: 3rpx solid transparent;
+}
+.seg-btn-active {
+  border-color: #1D9E75;
+  background: rgba(29,158,117,0.07);
+  color: #1D9E75;
+  font-weight: 500;
+}
+
+/* 头像编辑 */
+.avatar-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+.avatar-picker-wrap {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+}
+.avatar-photo {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+}
+.avatar-color-circle {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+}
+.avatar-initial-big {
+  color: #fff;
+  font-size: 60rpx;
+  font-weight: 600;
+}
+.camera-badge {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.15);
+  font-size: 28rpx;
+}
+.remove-photo-btn {
+  font-size: 24rpx;
+  color: #E24B4A;
+}
+
+/* 颜色选择 */
+.color-row-wrap {
+  align-items: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+.color-dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  border: 4rpx solid transparent;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.color-dot-selected {
+  box-shadow: 0 0 0 3rpx #fff, 0 0 0 6rpx #1a1a1e;
+}
+.avatar-preview {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+.avatar-initial {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 提交按钮 */
+.btn-submit {
+  background: #1D9E75;
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  padding: 26rpx 0;
+  width: 100%;
+  border: none;
+  line-height: 1.4;
+  margin-top: 12rpx;
+}
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }

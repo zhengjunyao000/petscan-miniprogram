@@ -1,0 +1,65 @@
+/* ===== 全局样式 ===== */
+page {
+  background-color: #f7f7f5;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #1a1a1e;
+  font-size: 28rpx;
+}
+
+/* 颜色变量通过类名实现 */
+.color-primary { color: #1D9E75; }
+.color-warn    { color: #EF9F27; }
+.color-danger  { color: #E24B4A; }
+.color-muted   { color: #aaaaaa; }
+
+.bg-primary { background-color: #1D9E75; }
+.bg-dark    { background-color: #1a1a1e; }
+.bg-white   { background-color: #ffffff; }
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 通用按钮 */
+.btn-primary {
+  background: #1D9E75;
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  padding: 22rpx 0;
+  width: 100%;
+  border: none;
+  line-height: 1.4;
+}
+
+.btn-dark {
+  background: #1a1a1e;
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  padding: 22rpx 0;
+  width: 100%;
+  border: none;
+  line-height: 1.4;
+}
+
+/* 分隔线 */
+.divider {
+  height: 1rpx;
+  background: rgba(0,0,0,0.07);
+  margin: 0;
+}
+
+/* flex 工具类 */
+.flex        { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-1      { flex: 1; }

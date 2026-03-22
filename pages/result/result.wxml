@@ -1,0 +1,54 @@
+<view wx:if="{{record}}" class="container">
+
+  <!-- 顶部绿色区域 -->
+  <view class="top-section">
+    <view class="top-content flex-between">
+      <view>
+        <view class="report-title">检测报告 · {{record.petName}}</view>
+        <view class="report-date">{{record.date}} {{record.time}}</view>
+        <view class="status-badge status-{{record.status}}">
+          {{record.status === 'normal' ? '😊 健康正常' : record.status === 'warn' ? '😟 需要关注' : '😰 需要关注'}}
+        </view>
+      </view>
+
+      <!-- 评分圆圈 -->
+      <view class="score-circle flex-center">
+        <view class="score-num">{{record.score}}</view>
+        <view class="score-lbl">健康分</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 指标卡片区域 -->
+  <view class="body-section">
+
+    <view class="section-label">检测指标</view>
+    <view class="metrics-grid">
+      <view
+        wx:for="{{metricsArray}}"
+        wx:key="label"
+        class="metric-card"
+      >
+        <view class="mc-label">{{item.label}}</view>
+        <view class="mc-value color-{{item.level}}">{{item.value}}</view>
+        <view class="mc-bar">
+          <view class="mc-fill fill-{{item.level}}" style="width: {{item.percent}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 建议说明 -->
+    <view class="section-label">健康建议</view>
+    <view class="tip-card flex">
+      <view class="tip-icon flex-center">
+        <view class="tip-dot"></view>
+      </view>
+      <view class="tip-text">{{record.tip}}</view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="footer-tip">本报告仅供参考，不构成医疗诊断建议</view>
+
+  </view>
+
+</view>

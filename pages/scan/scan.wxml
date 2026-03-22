@@ -1,0 +1,102 @@
+<view class="container {{analyzing ? 'dark-mode' : ''}}">
+
+  <!-- 未分析状态：选图上传 -->
+  <block wx:if="{{!analyzing}}">
+    <view class="nav-title">AI 检测</view>
+
+    <!-- 宠物选择 -->
+    <view class="section-label">选择宠物</view>
+    <view wx:if="{{pets.length === 0}}" class="no-pet-tip">
+      <view class="no-pet-text">请先在「宠物」页面添加宠物信息</view>
+    </view>
+    <scroll-view wx:else class="pet-row" scroll-x enable-flex>
+      <view class="pet-row-inner">
+        <view
+          wx:for="{{pets}}"
+          wx:key="id"
+          class="pet-chip {{selectedPetId === item.id ? 'pet-chip-selected' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPetSelect"
+        >
+          <view class="pet-chip-avatar flex-center" style="{{item.avatarPath ? '' : 'background:' + (item.color || '#1D9E75')}}">
+            <image wx:if="{{item.avatarPath}}" src="{{item.avatarPath}}" mode="aspectFill" class="chip-avatar-img"/>
+            <text wx:else>{{item.name[0]}}</text>
+          </view>
+          <view class="pet-chip-name">{{item.name}}</view>
+          <view class="pet-chip-sub">{{item.type === 'cat' ? '猫' : '狗'}}</view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="upload-area" bindtap="onChooseImage">
+      <view wx:if="{{imagePath}}" class="preview-wrap">
+        <image src="{{imagePath}}" mode="aspectFill" class="preview-img" />
+        <view class="preview-mask flex-center">
+          <view class="replace-text">重新选择</view>
+        </view>
+      </view>
+      <view wx:else class="upload-placeholder flex-center">
+        <view class="upload-icon flex-center">
+          <view class="plus-h"></view>
+          <view class="plus-v"></view>
+        </view>
+        <view class="upload-hint">点击拍照或从相册选择</view>
+        <view class="upload-sub">请确保图片清晰，光线充足</view>
+      </view>
+    </view>
+
+    <view class="tips-card">
+      <view class="tips-title">拍摄小提示</view>
+      <view class="tips-item">· 保持正上方 45° 角拍摄</view>
+      <view class="tips-item">· 避免强光直射或阴暗环境</view>
+      <view class="tips-item">· 确保粪便完整出现在画面中</view>
+    </view>
+
+    <button
+      class="btn-primary {{imagePath ? '' : 'btn-disabled'}}"
+      bindtap="onStartAnalyze"
+    >开始 AI 分析</button>
+  </block>
+
+  <!-- 分析中状态 -->
+  <block wx:if="{{analyzing}}">
+    <view class="analyze-wrap">
+      <view class="analyze-title">AI 正在分析中</view>
+      <view class="analyze-sub">请保持照片清晰，稍候片刻</view>
+
+      <!-- 图片预览 + 扫描线 -->
+      <view class="preview-scan-box">
+        <image
+          wx:if="{{imagePath}}"
+          src="{{imagePath}}"
+          mode="aspectFill"
+          class="scan-preview-img"
+        />
+        <view class="scan-corners">
+          <view class="corner tl"></view>
+          <view class="corner tr"></view>
+          <view class="corner bl"></view>
+          <view class="corner br"></view>
+        </view>
+        <view class="scan-line"></view>
+      </view>
+
+      <!-- 步骤列表 -->
+      <view class="steps-list">
+        <view
+          wx:for="{{steps}}"
+          wx:key="key"
+          class="step-item"
+        >
+          <view class="step-dot step-dot-{{item.status}} flex-center">
+            <view wx:if="{{item.status === 'done'}}" class="check-icon"></view>
+            <view wx:elif="{{item.status === 'active'}}" class="active-dot"></view>
+          </view>
+          <view class="step-label step-label-{{item.status}}">{{item.label}}</view>
+          <view wx:if="{{item.status === 'active'}}" class="step-suffix">中...</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+</view>

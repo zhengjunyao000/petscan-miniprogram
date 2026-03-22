@@ -1,0 +1,55 @@
+<view class="container">
+
+  <view class="header flex-between">
+    <view class="page-title">我的宠物</view>
+    <view class="add-btn" bindtap="onAddPet">+ 添加</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{pets.length === 0}}" class="empty-wrap">
+    <view class="empty-icon">🐾</view>
+    <view class="empty-text">还没有宠物</view>
+    <view class="empty-sub">添加宠物后可在检测时选择</view>
+    <view class="btn-primary empty-add-btn" bindtap="onAddPet">添加第一只宠物</view>
+  </view>
+
+  <!-- 宠物列表 -->
+  <view wx:else class="pet-list">
+    <view wx:for="{{pets}}" wx:key="id" class="pet-card">
+
+      <!-- 主信息行，点击编辑 -->
+      <view class="pet-card-main flex" bindtap="onEditPet" data-id="{{item.id}}">
+        <view class="pet-avatar flex-center" style="{{item.avatarPath ? '' : 'background:' + (item.color || '#1D9E75')}}">
+          <image wx:if="{{item.avatarPath}}" src="{{item.avatarPath}}" mode="aspectFill" class="pet-avatar-img"/>
+          <text wx:else>{{item.name[0]}}</text>
+        </view>
+        <view class="pet-info flex-1">
+          <view class="pet-name-row flex">
+            <view class="pet-name">{{item.name}}</view>
+            <view class="pet-type-badge {{item.type === 'cat' ? 'badge-cat' : 'badge-dog'}}">
+              {{item.type === 'cat' ? '猫咪' : '狗狗'}}
+            </view>
+          </view>
+          <view class="pet-meta color-muted">
+            <text wx:if="{{item.breed}}">{{item.breed}}</text>
+            <text wx:if="{{item.breed && item.age}}"> · </text>
+            <text wx:if="{{item.age}}">{{item.age}}</text>
+            <text wx:if="{{!item.breed && !item.age}}">未填写详情</text>
+            <text wx:if="{{item.gender === 'male'}}"> · 公</text>
+            <text wx:if="{{item.gender === 'female'}}"> · 母</text>
+          </view>
+        </view>
+        <view class="edit-hint color-muted">编辑 ›</view>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 删除行 -->
+      <view class="delete-row" bindtap="onDeletePet" data-id="{{item.id}}">
+        <view class="delete-text">删除</view>
+      </view>
+
+    </view>
+  </view>
+
+</view>

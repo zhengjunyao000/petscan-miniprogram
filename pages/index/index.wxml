@@ -1,0 +1,72 @@
+<view class="container">
+
+  <!-- 顶部 Header（自定义导航栏，适配灵动岛/刘海） -->
+  <view class="nav-placeholder" style="height: {{statusBarHeight}}px;"></view>
+  <view class="header" style="height: {{navBarHeight}}px;">
+    <view class="header-left flex-center">
+      <view class="logo">Pet<text class="logo-accent">Scan</text></view>
+      <view class="avatar flex-center">
+        <view class="avatar-paw">🐾</view>
+        <view wx:if="{{petCount > 0}}" class="avatar-badge flex-center">{{petCount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 筛选 -->
+  <scroll-view class="tabs" scroll-x>
+    <view class="tabs-inner">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="tab {{currentTab === item.key ? 'tab-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTabChange"
+      >{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 扫描入口卡片 -->
+  <view class="scan-card" bindtap="onScanTap">
+    <view class="scan-icon-wrap flex-center">
+      <view class="scan-icon-inner flex-center">
+        <!-- 扫描图标 SVG 用 view 模拟 -->
+        <view class="icon-cross">
+          <view class="cross-h"></view>
+          <view class="cross-v"></view>
+          <view class="cross-circle"></view>
+        </view>
+      </view>
+    </view>
+    <view class="scan-title">AI 粪便健康检测</view>
+    <view class="scan-sub">拍照即可分析肠胃状态</view>
+    <view class="scan-btn flex-center">立即检测</view>
+  </view>
+
+  <!-- 近期记录 -->
+  <view class="section-title">近期记录</view>
+
+  <view wx:if="{{filteredRecords.length === 0}}" class="empty-tip">
+    暂无检测记录
+  </view>
+
+  <view class="record-list">
+    <view
+      wx:for="{{filteredRecords}}"
+      wx:key="id"
+      class="record-item flex"
+      data-id="{{item.id}}"
+      bindtap="onRecordTap"
+    >
+      <view class="record-dot dot-{{item.status}}"></view>
+      <view class="record-info flex-1">
+        <view class="record-name">{{item.petName}} · {{item.status === 'normal' ? '😊 健康正常' : item.status === 'warn' ? '😟 轻度异常' : '😰 明显异常'}}</view>
+        <view class="record-date color-muted">{{item.date}} {{item.time}}</view>
+      </view>
+      <view class="record-score color-{{item.status === 'normal' ? 'primary' : 'warn'}}">
+        {{item.score}}分
+      </view>
+      <view class="record-arrow color-muted">›</view>
+    </view>
+  </view>
+
+</view>

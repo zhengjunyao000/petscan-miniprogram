@@ -1,0 +1,129 @@
+<view class="container">
+  <view class="header flex-between">
+    <view class="page-title">检测记录</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{records.length === 0}}" class="empty-wrap flex-center">
+    <view class="empty-icon flex-center">
+      <view class="empty-circle"></view>
+    </view>
+    <view class="empty-text">暂无检测记录</view>
+    <view class="empty-sub">前往首页开始第一次检测</view>
+  </view>
+
+  <view wx:else>
+
+    <!-- 宠物选择 -->
+    <view wx:if="{{pets.length > 0}}" class="pet-selector">
+      <scroll-view scroll-x class="pet-scroll">
+        <view class="pet-chips">
+          <view
+            wx:for="{{pets}}"
+            wx:key="id"
+            class="pet-chip {{item.id === selectedPetId ? 'pet-chip-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onPetSelect"
+          >
+            <view class="pet-chip-avatar flex-center" style="{{item.avatarPath ? '' : 'background:' + item.color}}">
+              <image wx:if="{{item.avatarPath}}" src="{{item.avatarPath}}" mode="aspectFill" class="chip-avatar-img"/>
+              <text wx:else>{{item.name[0]}}</text>
+            </view>
+            <view class="pet-chip-name {{item.id === selectedPetId ? 'chip-name-active' : ''}}">
+              {{item.name}}
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 趋势图卡片 -->
+    <view class="chart-card">
+
+      <view class="period-row flex-between">
+        <view class="chart-title">健康趋势</view>
+        <view class="period-tabs flex">
+          <view class="period-tab {{period === 'day'   ? 'period-active' : ''}}" data-period="day"   bindtap="onPeriodChange">日</view>
+          <view class="period-tab {{period === 'week'  ? 'period-active' : ''}}" data-period="week"  bindtap="onPeriodChange">周</view>
+          <view class="period-tab {{period === 'month' ? 'period-active' : ''}}" data-period="month" bindtap="onPeriodChange">月</view>
+        </view>
+      </view>
+
+      <view class="canvas-wrap">
+        <canvas type="2d" id="chartCanvas" style="width:100%;height:200px;display:block;"></canvas>
+        <view wx:if="{{chartEmpty}}" class="no-data-overlay flex-center">
+          <text class="no-data-text">暂无该时段数据</text>
+        </view>
+      </view>
+
+      <view class="legend-row flex">
+        <view class="legend-item flex">
+          <view class="legend-dot dot-good"></view>
+          <text class="legend-label">😊 良好 ≥80</text>
+        </view>
+        <view class="legend-item flex">
+          <view class="legend-dot dot-warn"></view>
+          <text class="legend-label">😟 注意 60-79</text>
+        </view>
+        <view class="legend-item flex">
+          <view class="legend-dot dot-danger"></view>
+          <text class="legend-label">😰 异常 0-59</text>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 记录列表 -->
+    <view class="list-title">所有记录</view>
+    <view class="record-list">
+      <view
+        wx:for="{{filteredRecords}}"
+        wx:key="id"
+        class="swipe-wrap"
+        data-id="{{item.id}}"
+        bindtouchstart="onSwipeStart"
+        bindtouchend="onSwipeEnd"
+      >
+        <view
+          class="record-card {{swipedId === item.id ? 'card-swiped' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onRecordTap"
+        >
+          <view class="rc-top flex-between">
+            <view class="rc-pet flex">
+              <view class="rc-type-badge type-{{item.petType}}">
+                {{item.petType === 'cat' ? '猫' : '狗'}}
+              </view>
+              <view class="rc-name">{{item.petName}}</view>
+            </view>
+            <view class="rc-score color-{{item.status === 'normal' ? 'good' : 'warn'}}">
+              {{item.score}} 分
+            </view>
+          </view>
+          <view class="rc-divider"></view>
+          <view class="rc-bottom flex-between">
+            <view class="rc-date">{{item.date}}  {{item.time}}</view>
+            <view class="rc-status status-{{item.status}}">
+              {{item.status === 'normal' ? '😊 健康正常' : item.status === 'warn' ? '😟 轻度异常' : '😰 明显异常'}}
+            </view>
+          </view>
+          <view class="rc-metrics flex">
+            <view
+              wx:for="{{item.metricsArr}}"
+              wx:for-item="m"
+              wx:key="label"
+              class="rc-metric-item"
+            >
+              <view class="rcm-label">{{m.label}}</view>
+              <view class="rcm-bar">
+                <view class="rcm-fill fill-{{m.level}}" style="width:{{m.percent}}%"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="swipe-delete-btn" bindtap="onDeleteRecord" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+  </view>
+</view>
